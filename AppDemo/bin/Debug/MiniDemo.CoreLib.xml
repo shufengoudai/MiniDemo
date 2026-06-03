@@ -1,0 +1,558 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+MiniDemo.CoreLib
+</name>
+</assembly>
+<members>
+<member name="T:MiniDemo.CoreLib.modEnums">
+ <summary>
+ 汎用列挙体定義
+ </summary>
+</member>
+<member name="T:MiniDemo.CoreLib.modEnums.enumResult">
+ <summary>処理結果</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.modEnums.enumDbError">
+ <summary>データベースエラー種別</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.modEnums.enumFieldError">
+ <summary>フィールド入力チェックエラー種別</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.modEnums.enumFieldTypes">
+ <summary>フィールドタイプ（フラグ）</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.modEnums.enumFunctionKey">
+ <summary>ファンクションキー</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.modEnums.enumMsgType">
+ <summary>メッセージ種別</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsDbUtility">
+ <summary>
+ データベースユーティリティ
+ SQL文字列のエスケープ処理等を提供する
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbUtility.EditSqlString(System.String)">
+ <summary>文字列値をSQL用にエスケープする</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbUtility.EditSqlDateTime(System.Object)">
+ <summary>日付値をSQL用にフォーマットする</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbUtility.EditSqlNumber(System.Object)">
+ <summary>数値をSQL用にフォーマットする</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbUtility.CheckWhereClause(System.String)">
+ <summary>SQLのUPDATE/DELETEにWHERE句が含まれるかチェックする</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsDbImplement">
+ <summary>
+ データベース実装の抽象基底クラス（Provider/Strategyパターン）
+ 各データベース製品ごとにサブクラスを作成する
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDbImplement.Factory">
+ <summary>DbProviderFactory（サブクラスで実装）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbImplement.MakeConnectionObject(System.String)">
+ <summary>接続オブジェクトを生成する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbImplement.MakeCommandObject(System.Data.Common.DbConnection,System.Data.Common.DbTransaction)">
+ <summary>コマンドオブジェクトを生成する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbImplement.MakeAdapterObject(System.Data.Common.DbConnection,System.Data.Common.DbTransaction)">
+ <summary>アダプタオブジェクトを生成する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbImplement.MakeParameter(System.String,System.Object)">
+ <summary>パラメータを生成する（名前+値）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbImplement.MakeParameter(System.String)">
+ <summary>パラメータを生成する（名前のみ）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbImplement.GetDbException(System.Exception)">
+ <summary>ネイティブ例外を独自例外に変換する（サブクラスで実装）</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsDbException">
+ <summary>
+ データベース専用例外クラス
+ ネイティブエラー番号とエラー種別を保持する
+ </summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsSqliteImplement">
+ <summary>
+ SQLite 実装クラス
+ </summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsDbCommand">
+ <summary>
+ データベースコマンドのラッパークラス
+ パラメータ管理、SQL安全性チェック、エラーハンドリングを提供する
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDbCommand.SqlCommand">
+ <summary>SQL文の設定・取得</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDbCommand.CommandTimeout">
+ <summary>コマンドタイムアウト（秒）</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDbCommand.BlSilent">
+ <summary>エラーダイアログを抑制するか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDbCommand.Parameters">
+ <summary>パラメータコレクション</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.CreateParameter(System.String,System.Object)">
+ <summary>パラメータを生成して追加する（名前+値）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.CreateParameter(System.String)">
+ <summary>パラメータを生成して追加する（名前のみ）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.SetParam(System.String,System.Object)">
+ <summary>パラメータを設定する（既存なら更新、なければ追加）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.ClearParam">
+ <summary>パラメータをクリアする</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.ExecuteNonQuery">
+ <summary>非クエリSQLを実行する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.ExecuteNonQuery(System.String)">
+ <summary>非クエリSQLを実行する（SQL文指定）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.ExecuteReader">
+ <summary>データリーダーを取得する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.ExecuteReader(System.String)">
+ <summary>データリーダーを取得する（SQL文指定）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbCommand.ExecuteScalar">
+ <summary>スカラー値を取得する</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsDatabase">
+ <summary>
+ データベース接続・トランザクション管理クラス
+ Provider/Strategyパターンにより各DB製品に対応する
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDatabase.BlConnected">
+ <summary>接続中かどうか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDatabase.BlInTrans">
+ <summary>トランザクション中かどうか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDatabase.DbConnectionObject">
+ <summary>接続オブジェクト</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.clsDatabase.DbTransactionObject">
+ <summary>トランザクションオブジェクト</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.Open">
+ <summary>接続を開く（App.configの接続文字列を使用）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.Open(System.String)">
+ <summary>接続を開く（接続文字列指定）</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.Close">
+ <summary>接続を閉じる</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.BeginTrans">
+ <summary>トランザクションを開始する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.CommitTrans">
+ <summary>トランザクションをコミットする</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.RollbackTrans">
+ <summary>トランザクションをロールバックする</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.CreateCommand">
+ <summary>コマンドオブジェクトを生成する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.ExecuteNonQuery(System.String,System.Boolean)">
+ <summary>非クエリSQLを直接実行する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.Fill(System.String,System.Data.DataTable)">
+ <summary>SELECT結果をDataTableに取得する</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDatabase.GetDefaultConnectionString">
+ <summary>App.configからデフォルト接続文字列を取得する</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.clsDbControl">
+ <summary>
+ データベースコントロール（static ファクトリクラス）
+ 接続タイプに応じたclsDatabaseインスタンスを生成する
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbControl.GetDatabase">
+ <summary>
+ データベースインスタンスを生成する
+ App.configのConnectionType設定に基づく
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.clsDbControl.GetDatabase(System.String)">
+ <summary>
+ データベースインスタンスを生成する（接続タイプ指定）
+ </summary>
+</member>
+<member name="T:MiniDemo.CoreLib.frmBaseForm">
+ <summary>
+ フィームベースクラス
+ Enter→Tab変換、ファンクションキー処理、パラメータ管理を提供する
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.frmBaseForm.BlForceEnd">
+ <summary>強制終了フラグ</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.frmBaseForm.BlClosing">
+ <summary>クローズ中フラグ</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.ProcessDialogKey(System.Windows.Forms.Keys)">
+ <summary>
+ キーボード入力のインターセプト
+ Enter→Tab変換、F1～F12のファンクションキー処理
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.ProcessCmdKey(System.Windows.Forms.Message@,System.Windows.Forms.Keys)">
+ <summary>
+ コマンドキーのインターセプト
+ ProcessCmdKeyはDataGridView等のコントロールより先に呼ばれるため、
+ F1～F12キーを確実に捕捉する
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.FormInit(System.String)">
+ <summary>
+ フォーム初期化
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.FormTerm">
+ <summary>
+ フォーム終了処理
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.SendPressFunction(MiniDemo.CoreLib.modEnums.enumFunctionKey)">
+ <summary>
+ ファンクションキーボタンにクリックイベントを送る
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.FindFunctionButton(MiniDemo.CoreLib.modEnums.enumFunctionKey)">
+ <summary>
+ フォーム上から指定ファンクションキーのボタンを検索する
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.OnClosing(System.ComponentModel.CancelEventArgs)">
+ <summary>
+ フォームクローズ時の処理
+ </summary>
+</member>
+<member name="M:MiniDemo.CoreLib.frmBaseForm.ShowMessage(MiniDemo.CoreLib.modEnums.enumMsgType,System.String,System.String[])">
+ <summary>
+ メッセージ表示
+ </summary>
+</member>
+<member name="T:MiniDemo.CoreLib.ctlBaseField">
+ <summary>
+ テキストフィールド基底コントロール
+ 自動入力チェック、フォーマット、エラー表示を提供する
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.BlAutoCheck">
+ <summary>フォーカス取得時に自動チェックするか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.BlAutoMessage">
+ <summary>エラー時にメッセージを表示するか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.BlAutoSelect">
+ <summary>フォーカス時に全選択するか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.FieldType">
+ <summary>フィールドタイプ</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.BlCheckPassed">
+ <summary>チェック済みか</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.BlValid">
+ <summary>値が有効か</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.ctlBaseField.BlChanged">
+ <summary>値が変更されたか</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.ctlBaseField.OnEnter(System.EventArgs)">
+ <summary>フォーカス取得時</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.ctlBaseField.OnTextChanged(System.EventArgs)">
+ <summary>テキスト変更時</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.ctlBaseField.CheckValue">
+ <summary>入力チェック処理</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.ctlBaseField.extCheckValue(MiniDemo.CoreLib.modEnums.enumFieldError@)">
+ <summary>サブクラスでオーバーライドする入力チェック</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.ctlBaseField.extGetFormattedText">
+ <summary>サブクラスでオーバーライドするフォーマット処理</summary>
+</member>
+<member name="M:MiniDemo.CoreLib.ctlBaseField.Clear">
+ <summary>クリア</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.udcSeekParameter">
+ <summary>
+ 検索パラメータクラス
+ </summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.NcNoticeFrom">
+ <summary>通知番号 FROM</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.NcNoticeTo">
+ <summary>通知番号 TO</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.CdNotice">
+ <summary>通知コード</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.CtSendTo">
+ <summary>送付先区分</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.NmSendTo">
+ <summary>送付先名称</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.CtPrintStatus">
+ <summary>印刷状態</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.CtSendStatus">
+ <summary>発送状態</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.BlShowDelete">
+ <summary>削除フラグ表示フラグ</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.DtEntryFrom">
+ <summary>登録日 FROM</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcSeekParameter.DtEntryTo">
+ <summary>登録日 TO</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.clsHdrNotice">
+ <summary>
+ 通知書ヘッダレコード
+ </summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.NcNotice">
+ <summary>通知番号（PK）</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.CdNotice">
+ <summary>通知コード</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.CtSendTo">
+ <summary>送付先区分</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.CdSendTo1">
+ <summary>送付先コード 1</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.CdSendTo2">
+ <summary>送付先コード 2</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.NmSendTo">
+ <summary>送付先名称</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.AdSendTo">
+ <summary>送付先住所</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.DtSend">
+ <summary>送付日</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.CtPrintStatus">
+ <summary>印刷ステータス</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.DtPrint">
+ <summary>印刷日時</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.CtSendStatus">
+ <summary>発送ステータス</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.DtSendDone">
+ <summary>発送日時</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.NtRemark">
+ <summary>備考</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.FlDelete">
+ <summary>削除フラグ</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.DtEntry">
+ <summary>登録日時</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.IdEntry">
+ <summary>登録者</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.DtUpdate">
+ <summary>更新日時</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsHdrNotice.IdUpdate">
+ <summary>更新者</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.clsDtlNotice">
+ <summary>
+ 通知書明細レコード
+ </summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsDtlNotice.NcNotice">
+ <summary>通知番号</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsDtlNotice.NoSeq">
+ <summary>行番号</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsDtlNotice.NmItem">
+ <summary>項目名</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsDtlNotice.QtAmount">
+ <summary>数量</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsDtlNotice.CtUnit">
+ <summary>単位</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.clsDtlNotice.NtRemark">
+ <summary>備考</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.udcNotice">
+ <summary>
+ 通知書データクラス（ヘッダ＋明細）
+ </summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcNotice.Header">
+ <summary>ヘッダレコード</summary>
+</member>
+<member name="F:MiniDemo.CoreLib.DataClass.udcNotice.Details">
+ <summary>明細レコードリスト</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.udcSOOperation">
+ <summary>
+ 発送単位データクラス（ヘッダ＋明細）
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.NcSO">
+ <summary>発送単位 ID</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.NmSO">
+ <summary>発送単位名</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.CtSendTo">
+ <summary>送付先区分</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.CdSendTo1">
+ <summary>送付先コード 1</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.CdSendTo2">
+ <summary>送付先コード 2</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.NmSendTo">
+ <summary>送付先名称</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.AdSendTo">
+ <summary>送付先住所</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtSend">
+ <summary>発送日</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.CtPrintStatus">
+ <summary>印刷状態</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtPrint">
+ <summary>印刷日時</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.CtSendStatus">
+ <summary>発送状態</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtSendDone">
+ <summary>発送日時</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.NtRemark">
+ <summary>備考</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.FlDelete">
+ <summary>削除フラグ</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtEntry">
+ <summary>登録日時</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.IdEntry">
+ <summary>登録者</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtUpdate">
+ <summary>更新日時</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.IdUpdate">
+ <summary>更新者</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.Details">
+ <summary>明細リスト</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.NoticeList">
+ <summary>通知番号リスト</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.udcSOOperation.DtlSOOperation">
+ <summary>
+ 発送単位明細レコード
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtlSOOperation.NcSO">
+ <summary>発送単位 ID</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtlSOOperation.NoSeq">
+ <summary>行番号</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtlSOOperation.NcNotice">
+ <summary>通知番号</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSOOperation.DtlSOOperation.NtRemark">
+ <summary>備考</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.udcSeekParameterSO">
+ <summary>
+ 発送単位検索パラメータ
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.NcSOFrom">
+ <summary>発送単位 ID From</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.NcSOTo">
+ <summary>発送単位 ID To</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.NmSO">
+ <summary>発送単位名</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.CtSendTo">
+ <summary>送付先区分</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.NmSendTo">
+ <summary>送付先名称</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.DtSendFrom">
+ <summary>発送日 From</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.DtSendTo">
+ <summary>発送日 To</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.CtPrintStatus">
+ <summary>印刷状態</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.CtSendStatus">
+ <summary>発送状態</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcSeekParameterSO.BlShowDelete">
+ <summary>削除フラグ表示フラグ</summary>
+</member>
+<member name="T:MiniDemo.CoreLib.DataClass.udcCreateSOCondition">
+ <summary>
+ 発送単位作成条件
+ </summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcCreateSOCondition.CtPrintStatus">
+ <summary>印刷状態指定（デフォルト：印刷済のみ）</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcCreateSOCondition.DtSend">
+ <summary>発送日指定（未設定の場合は当日）</summary>
+</member>
+<member name="P:MiniDemo.CoreLib.DataClass.udcCreateSOCondition.IdEntry">
+ <summary>登録者 ID</summary>
+</member>
+</members>
+</doc>

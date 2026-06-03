@@ -1,0 +1,16 @@
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\obj\Debug\AppDemo.vbproj.AssemblyReference.cache
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\obj\Debug\AppDemo.vbproj.CoreCompileInputs.cache
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\Data\MiniDemo.db
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.AppDemo.exe.config
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.AppDemo.exe
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.AppDemo.pdb
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.AppDemo.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.CoreLib.dll
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\System.Data.SQLite.dll
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.CoreLib.pdb
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\MiniDemo.CoreLib.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\bin\Debug\System.Data.SQLite.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\obj\Debug\AppDemo.vbproj.Up2Date
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\obj\Debug\MiniDemo.AppDemo.exe
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\obj\Debug\MiniDemo.AppDemo.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\AppDemo\obj\Debug\MiniDemo.AppDemo.pdb

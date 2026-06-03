@@ -1,0 +1,11 @@
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\bin\Debug\MiniDemo.CoreLib.dll
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\bin\Debug\MiniDemo.CoreLib.pdb
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\bin\Debug\MiniDemo.CoreLib.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\bin\Debug\System.Data.SQLite.dll
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\bin\Debug\System.Data.SQLite.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\obj\Debug\CoreLib.vbproj.AssemblyReference.cache
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\obj\Debug\CoreLib.vbproj.CoreCompileInputs.cache
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\obj\Debug\CoreLib.vbproj.Up2Date
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\obj\Debug\MiniDemo.CoreLib.dll
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\obj\Debug\MiniDemo.CoreLib.xml
+D:\summit2\SUMMITS_V4.6_LD\MiniDemo\CoreLib\obj\Debug\MiniDemo.CoreLib.pdb

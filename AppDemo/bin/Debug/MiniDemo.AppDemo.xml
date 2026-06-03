@@ -1,0 +1,241 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+MiniDemo.AppDemo
+</name>
+</assembly>
+<members>
+<member name="T:MiniDemo.AppDemo.modMain">
+ <summary>
+ アプリケーションエントリポイント
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.clsNoticeDataAccess">
+ <summary>
+ 通知書データアクセスクラス
+ DB読み書き、ステータス更新等を担当する
+ SQLite版（初回起動時にテーブル自動作成）
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.InitializeDatabase">
+ <summary>初回起動時のDB初期化</summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.ReadNoticeList(MiniDemo.CoreLib.DataClass.udcSeekParameter,System.Collections.Generic.List{MiniDemo.CoreLib.DataClass.clsHdrNotice})">
+ <summary>
+ 通知書一覧を検索する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.ReadNotice(System.String,MiniDemo.CoreLib.DataClass.udcNotice)">
+ <summary>
+ 通知書を1件読み込む（ヘッダ＋明細）
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.CreateNotice(MiniDemo.CoreLib.DataClass.udcNotice)">
+ <summary>
+ 通知書を新規作成する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.UpdateNotice(MiniDemo.CoreLib.DataClass.udcNotice,MiniDemo.CoreLib.DataClass.udcNotice)">
+ <summary>
+ 通知書を更新する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.ChangePrintStatus(System.Collections.Generic.IList{System.String},System.String)">
+ <summary>
+ 印刷ステータスを一括更新する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeDataAccess.GetNextNoticeNo">
+ <summary>
+ 次の通知番号を取得する
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.clsSOOperationDataAccess">
+ <summary>
+ 発送単位データアクセスクラス
+ 発送単位の DB 読み書き、発送単位一括作成を担当する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsSOOperationDataAccess.InitializeDatabase">
+ <summary>
+ 発送単位テーブル初期化
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsSOOperationDataAccess.ReadSOOperationList(MiniDemo.CoreLib.DataClass.udcSeekParameterSO,System.Collections.Generic.List{MiniDemo.CoreLib.DataClass.udcSOOperation})">
+ <summary>
+ 発送単位一覧を検索する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsSOOperationDataAccess.CreateSOOperationBatch(MiniDemo.CoreLib.DataClass.udcCreateSOCondition,System.Collections.Generic.List{System.String}@)">
+ <summary>
+ 発送単位を一括作成する（印刷済みの通知書から自動作成）
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsSOOperationDataAccess.GetNextSONo(MiniDemo.CoreLib.clsDatabase)">
+ <summary>
+ 次の発送単位番号を取得する
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsSOOperationDataAccess.ChangeSendStatus(System.Collections.Generic.List{System.String},System.String)">
+ <summary>
+ 発送状態を一括更新する
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmNoticeManager">
+ <summary>
+ 通知書管理メインフォーム
+ 一覧表示、検索、新規作成、編集、印刷、ステータス更新
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmNoticeManager.DoSearch">
+ <summary>検索実行</summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmNoticeEdit">
+ <summary>
+ 通知書編集フォーム
+ 新規作成・編集両対応
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmNoticeEdit.SetNewMode(MiniDemo.AppDemo.clsNoticeDataAccess)">
+ <summary>新規モードで開く</summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmNoticeEdit.SetEditMode(MiniDemo.AppDemo.clsNoticeDataAccess,System.String)">
+ <summary>編集モードで開く</summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmNoticeEdit.CloneUdc(MiniDemo.CoreLib.DataClass.udcNotice)">
+ <summary>簡易ディープコピー</summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmSOOperationManager">
+ <summary>
+ 発送単位管理フォーム
+ 発送単位の一覧表示、検索、一括作成、発送状態更新
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmSOOperationManager.DoSearch">
+ <summary>検索実行</summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmSOOperationManager.btnCreateBatch_Click(System.Object,System.EventArgs)">
+ <summary>一括作成ボタンクリック</summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmSOOperationManager.btnDetail_Click(System.Object,System.EventArgs)">
+ <summary>詳細ボタンクリック</summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmSOOperationManager.btnSend_Click(System.Object,System.EventArgs)">
+ <summary>発送済ボタンクリック</summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmMainMenu">
+ <summary>
+ メインメニューフォーム
+ 各機能への入り口
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmBatchExecute">
+ <summary>
+ バッチ処理実行ダイアログ
+ UI からバッチ処理を実行するためのフォーム
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.ExecuteBatch">
+ <summary>
+ バッチ処理実行
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.ExecuteCleanup(System.Collections.Generic.List{System.String})">
+ <summary>
+ データクリーンアップバッチ
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.ExecuteStatusUpdate(System.Collections.Generic.List{System.String})">
+ <summary>
+ 状態更新バッチ
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.ExecuteExport(System.Collections.Generic.List{System.String})">
+ <summary>
+ データエクスポートバッチ
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.ExecuteSOCreate(System.Collections.Generic.List{System.String})">
+ <summary>
+ 発送単位一括作成バッチ
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.ReportProgress(System.String)">
+ <summary>
+ 進捗表示
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmBatchExecute.EscapeCsv(System.String)">
+ <summary>
+ CSV エスケープ
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmDataImport">
+ <summary>
+ データインポート/エクスポートフォーム
+ CSV ファイルのインポート・エクスポートを行う
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.frmReportOutput">
+ <summary>
+ 帳�出力フォーム
+ CSV、PDF 形式での帳票出力を行う
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmReportOutput.ExportNoticeListCsv">
+ <summary>
+ 通知書一覧を CSV 出力
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmReportOutput.ExportNoticeDetailCsv">
+ <summary>
+ 通知書詳細を CSV 出力（選択行のみ）
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.frmReportOutput.ExportNoticeListPdf">
+ <summary>
+ 通知書一覧を簡易 PDF 出力
+ </summary>
+</member>
+<member name="T:MiniDemo.AppDemo.clsNoticeReport">
+ <summary>
+ 通知書帳票出力クラス
+ CSV、PDF 形式での出力を担当する
+ 参考：SUMMITS 11.ProjectLibrary/PmeReportOutput/PclReportOutput
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeReport.#ctor(MiniDemo.AppDemo.clsNoticeDataAccess)">
+ <summary>
+ コンストラクタ
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeReport.ExportNoticeListCsv(System.Collections.Generic.List{MiniDemo.CoreLib.DataClass.clsHdrNotice},System.String)">
+ <summary>
+ 通知書一覧を CSV 出力する
+ 参考：SUMMITS 01.BasicLibrary/ErmCommon/DataAccess/FileSystem/clsCsvFile.vb
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeReport.ExportNoticeDetailCsv(System.String,System.String)">
+ <summary>
+ 通知書詳細を CSV 出力する（ヘッダー＋明細）
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeReport.EscapeCsv(System.String)">
+ <summary>
+ CSV 用エスケープ処理
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeReport.PrintNotices(System.Collections.Generic.IList{System.String},System.String)">
+ <summary>
+ 印刷ステータスを一括更新して出力する
+ 参考：SUMMITS 21.DS/10.Library/DSInvoice/30.ReportOutput/clsPrintInvoice
+ </summary>
+</member>
+<member name="M:MiniDemo.AppDemo.clsNoticeReport.ExportNoticeListPdf(System.Collections.Generic.List{MiniDemo.CoreLib.DataClass.clsHdrNotice},System.String)">
+ <summary>
+ 通知書一覧を簡易 PDF 出力する
+ </summary>
+</member>
+</members>
+</doc>
